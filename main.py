@@ -69,7 +69,10 @@ def save_configs_by_region(configs):
         ip = config.split('//')[1].split('/')[0]
         region = get_region_from_ip(ip)
         if region:
-            region_folder = os.path.join(config_folder, region)
+            safe_region = os.path.basename(region.strip().replace('/', '_').replace('\\', '_'))
+            if not safe_region or safe_region in ('.', '..'):
+                continue
+            region_folder = os.path.join(config_folder, safe_region)
             if not os.path.exists(region_folder):
                 os.makedirs(region_folder)
 
